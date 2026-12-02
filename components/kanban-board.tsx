@@ -188,7 +188,7 @@ export default function KanbanBoard({ cases, onViewDetails, onUpdateWorkflow }: 
           {case_.procedure}
         </Badge>
 
-        {(case_.teeth?.length > 0 || (case_.shade && case_.shade !== "N/A")) && (
+        {(case_.teeth?.length > 0 || (case_.shade && case_.shade !== "N/A") || case_.material) && (
           <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground mb-2">
             {case_.teeth?.length > 0 && (
               <span>
@@ -198,6 +198,11 @@ export default function KanbanBoard({ cases, onViewDetails, onUpdateWorkflow }: 
             {case_.shade && case_.shade !== "N/A" && (
               <span>
                 <span className="font-medium text-foreground">Shade:</span> {case_.shade}
+              </span>
+            )}
+            {case_.material && (
+              <span>
+                <span className="font-medium text-foreground">Material:</span> {case_.material}
               </span>
             )}
           </div>

@@ -153,6 +153,12 @@ export default function CaseDetailView({ isOpen, onClose, case_, onEdit }: CaseD
                   <label className="text-sm font-medium text-muted-foreground">Shade</label>
                   <p className="text-lg font-semibold">{case_.shade}</p>
                 </div>
+                {case_.material && (
+                  <div>
+                    <label className="text-sm font-medium text-muted-foreground">Material</label>
+                    <p className="text-lg font-semibold">{case_.material}</p>
+                  </div>
+                )}
                 <div>
                   <label className="text-sm font-medium text-muted-foreground">Selected Teeth</label>
                   <p className="text-lg font-semibold">{case_.teeth.join(", ")}</p>

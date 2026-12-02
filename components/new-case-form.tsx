@@ -53,6 +53,8 @@ const shadeOptions = [
   "N/A",
 ]
 
+const materialOptions = ["NexxZir 2.0", "NexxZir-T", "Bruxzir", "PMMA"]
+
 const procedures = [
   "Crown",
   "Bridge",
@@ -86,6 +88,7 @@ interface QueuedLine {
   procedure: string
   teeth: number[]
   shade: string
+  material: string
   implantType: string
   remakeReason: string
   remakeNotes: string
@@ -134,6 +137,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
     procedure: "",
     teeth: [] as number[],
     shade: "",
+    material: "",
     notes: "",
     implantType: "",
     scanner: "",
@@ -203,6 +207,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
         procedure: editingCase.procedure || "",
         teeth: editingCase.teeth ? editingCase.teeth.map(Number) : [],
         shade: editingCase.shade || "",
+        material: editingCase.material || "",
         notes: cleanNotes,
         implantType: editingCase.implantType || "",
         scanner: editingCase.scanner || "",
@@ -222,6 +227,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
         procedure: "",
         teeth: [],
         shade: "",
+        material: "",
         notes: "",
         implantType: "",
         scanner: "",
@@ -282,6 +288,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
     procedure: formData.procedure,
     teeth: formData.teeth,
     shade: formData.shade,
+    material: formData.material,
     implantType: formData.implantType,
     remakeReason: formData.remakeReason,
     remakeNotes: formData.remakeNotes,
@@ -289,7 +296,8 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
   })
 
   // Parks the current procedure in the list and clears the per-procedure fields.
-  // Shade is deliberately kept: it is usually the same for the whole patient.
+  // Shade and material are deliberately kept: they are usually the same for the whole patient,
+  // and the list above shows each line's values so a change is easy to spot.
   const addAnotherProcedure = () => {
     if (!formData.procedure) {
       setLineError("Choose a procedure first.")
@@ -329,6 +337,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
         procedure: formData.procedure,
         teeth: formData.teeth.map(String),
         shade: formData.shade,
+        material: formData.material,
         priority: formData.priority,
         startDate: formData.startDate,
         dueDate: formData.dueDate,
@@ -365,6 +374,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
         procedure: line.procedure,
         teeth: line.teeth.map(String),
         shade: line.shade,
+        material: line.material,
         priority: formData.priority,
         startDate: formData.startDate,
         dueDate: formData.dueDate,
@@ -539,6 +549,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
                               <span className="text-muted-foreground">
                                 {line.teeth.length > 0 ? ` · Teeth ${[...line.teeth].sort((a, b) => a - b).join(", ")}` : ""}
                                 {line.shade && line.shade !== "N/A" ? ` · Shade ${line.shade}` : ""}
+                                {line.material ? ` · ${line.material}` : ""}
                                 {line.implantType ? ` · ${line.implantType}` : ""}
                               </span>
                             </p>
@@ -565,7 +576,7 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-6">
+                    <div className="grid grid-cols-3 gap-6">
                       <div>
                         <Label htmlFor="procedure" className="text-sm font-medium text-foreground">
                           Procedure *
@@ -602,6 +613,30 @@ export default function NewCaseForm({ isOpen, onClose, onSubmit, editingCase }: 
                             {shadeOptions.map((shade) => (
                               <SelectItem key={shade} value={shade} className="rounded-lg text-base">
                                 {shade}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="material" className="text-sm font-medium text-foreground">
+                          Material
+                        </Label>
+                        <Select
+                          value={formData.material}
+                          onValueChange={(value) => setFormData((prev) => ({ ...prev, material: value }))}
+                        >
+                          <SelectTrigger
+                            id="material"
+                            className="mt-2 h-10 rounded-xl border-border focus:border-primary text-base"
+                          >
+                            <SelectValue placeholder="Select material" />
+                          </SelectTrigger>
+                          <SelectContent className="rounded-xl">
+                            {materialOptions.map((material) => (
+                              <SelectItem key={material} value={material} className="rounded-lg text-base">
+                                {material}
                               </SelectItem>
                             ))}
                           </SelectContent>

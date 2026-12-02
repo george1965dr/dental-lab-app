@@ -176,6 +176,7 @@ export default function DashboardPage() {
     priority: dbCase.priority,
     teeth: dbCase.teeth || [],
     shade: dbCase.shade,
+    material: dbCase.material,
     implantType: dbCase.implant_type,
     scanner: dbCase.scanner,
     startDate: dbCase.start_date,
@@ -262,6 +263,9 @@ export default function DashboardPage() {
             priority: newCase.priority,
             teeth: newCase.teeth,
             shade: newCase.shade,
+            // Only sent when chosen, so a case without a material still saves even before
+            // the material column has been added to the database.
+            ...(newCase.material ? { material: newCase.material } : {}),
             implant_type: implantType,
             scanner: newCase.scanner || null,
             start_date: newCase.startDate,
@@ -315,6 +319,7 @@ export default function DashboardPage() {
           priority: newCase.priority,
           teeth: newCase.teeth,
           shade: newCase.shade,
+          ...(newCase.material ? { material: newCase.material } : {}),
           implant_type: implantType,
           scanner: newCase.scanner || null,
           start_date: newCase.startDate,
